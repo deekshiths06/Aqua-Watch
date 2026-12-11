@@ -41,13 +41,14 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
 
 const startServer = async () => {
   try {
     await connectDB();
 
-    const server = app.listen(PORT, () => {
-      console.log(`AquaWatch API listening on http://localhost:${PORT}`);
+    const server = app.listen(PORT, HOST, () => {
+      console.log(`AquaWatch API listening on http://${HOST}:${PORT}`);
     });
 
     const gracefulShutdown = (signal) => {
