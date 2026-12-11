@@ -3,12 +3,23 @@ import axios from 'axios';
 export const TOKEN_KEY = 'aquawatch_token';
 export const USER_KEY = 'aquawatch_user';
 
-const rawApiUrl = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
-)
-  .trim()
-  .replace(/\/+$/, '');
-const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
+const DEFAULT_API_URL = 'http://localhost:5000/api';
+
+const normalizeApiBaseUrl = (value) => {
+  const trimmed = String(value || '')
+    .trim()
+    .replace(/\/+$/, '');
+
+  if (!trimmed) return DEFAULT_API_URL;
+
+  // Accept either the backend origin or the full /api base URL.
+  const withoutApiSuffix = trimmed.replace(/\/api$/i, '');
+  return `${withoutApiSuffix}/api`;
+};
+
+const API_BASE_URL = normalizeApiBaseUrl(
+  import.meta.env.VITE_API_URL || DEFAULT_API_URL
+);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
